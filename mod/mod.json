@@ -1,0 +1,43 @@
+{
+  "format": 1,
+  "mod": {
+    "version": "0.5.0",
+    "file": "hub.nexus.recruiting_0.5.0.wotmod",
+    "sha256": "981954fbe18c5e7775e0548d21e910423077003d7e9dbad5bb6eeabc59c5e3eb"
+  },
+  "needs": [
+    {
+      "id": "net.openwg.gameface",
+      "name": "OpenWG Gameface",
+      "author": "OpenWG",
+      "version": "1.2.2",
+      "min": "1.2.2",
+      "url": "https://gitlab.com/-/project/68695173/uploads/a802bb95952c95d37092baff511bc9e7/net.openwg.gameface_1.2.2.wotmod",
+      "sha256": "2bb65f28663e3ab34b5a1102a1bbd1f6e17a65e1f6a898a8645c4ab732b50184"
+    },
+    {
+      "id": "me.poliroid.modslistapi",
+      "name": "ModsList API",
+      "author": "poliroid",
+      "version": "1.8.0",
+      "min": "1.8.0",
+      "anyOf": [
+        "aslain.modmenu"
+      ],
+      "url": "https://gitlab.com/-/project/26509092/uploads/5f859d1552fd2daa7896a28b67e4f132/me.poliroid.modslistapi_1.8.0.wotmod",
+      "sha256": "c6e4a1d9476b0195c3b4fab392cf5d68c00f1d02fd79e29bd7424ebda88b498c"
+    },
+    {
+      "id": "izeberg.modssettingsapi",
+      "name": "ModsSettings API",
+      "author": "izeberg",
+      "version": "1.7.1",
+      "min": "1.7.0",
+      "anyOf": [
+        "aslain.modmenu"
+      ],
+      "url": "https://github.com/izeberg/modssettingsapi/releases/download/1.7.1/izeberg.modssettingsapi_1.7.1.wotmod",
+      "sha256": "439c0ed636ca8925a7029ceedb007d872b7bc7df16d41712e22b1a95083c239b"
+    }
+  ]
+}
