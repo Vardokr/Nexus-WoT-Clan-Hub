@@ -1,0 +1,57 @@
+# Gibt die Spiel-Mod frei: holt electron/mod aus dem privaten Repository Vardokr/Nexus-Backup (nur lesen), prüft den
+# Ordner und legt ihn hier unter mod/ ab. NEXUS sieht dort stündlich nach und aktualisiert die Mod im Spiel.
+# Bewusst kein Release: Das würde App-Updates, Linux-Bau und Discord-Ankündigung auslösen.
+#
+# Start von Hand: Actions → „Spiel-Mod veröffentlichen“ → Run workflow.
+# Benötigtes Secret: BACKUP_READ_TOKEN (wie in release.yml).
+name: 'Spiel-Mod veröffentlichen'
+
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency: spiel-mod
+
+jobs:
+  mod:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          path: hub
+
+      - name: Mod aus Nexus-Backup holen
+        uses: actions/checkout@v4
+        with:
+          repository: Vardokr/Nexus-Backup
+          ref: main
+          token: ${{ secrets.BACKUP_READ_TOKEN }}
+          persist-credentials: false
+          path: app
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+
+      - name: Prüfen
+        run: |
+          version=$(node app/scripts/check-mod.cjs app/electron/mod hub/mod)
+          echo "VERSION=$version" >> "$GITHUB_ENV"
+
+      - name: Freigeben
+        working-directory: hub
+        run: |
+          rm -rf mod
+          cp -r ../app/electron/mod mod
+          git add -A mod
+          if git diff --cached --quiet; then
+            echo "Version $VERSION ist schon freigegeben." >> "$GITHUB_STEP_SUMMARY"
+            exit 0
+          fi
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git commit -m "Spiel-Mod $VERSION"
+          git push
+          echo "Spiel-Mod $VERSION ist freigegeben. NEXUS holt sie innerhalb einer Stunde." >> "$GITHUB_STEP_SUMMARY"
