@@ -1,0 +1,56 @@
+# Erzeugt das Wiki neu, sobald ein Release veröffentlicht wird. Die Texte kommen aus der App-Hilfe im privaten
+# Repository Vardokr/Nexus-Backup (nur lesen, Secret BACKUP_READ_TOKEN wie in release.yml).
+# Direkt im Wiki geänderte Seiten werden dabei überschrieben.
+# Von Hand: Actions → „Wiki aktualisieren“ → Run workflow. Läuft auch, wenn sich diese Datei ändert.
+name: Wiki aktualisieren
+
+on:
+  release:
+    types: [published]
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths: ['.github/workflows/wiki.yml']
+
+permissions:
+  contents: write
+
+concurrency:
+  group: wiki
+
+jobs:
+  wiki:
+    runs-on: ubuntu-latest
+    steps:
+      - name: App-Hilfe aus Nexus-Backup holen
+        uses: actions/checkout@v4
+        with:
+          repository: Vardokr/Nexus-Backup
+          ref: main
+          token: ${{ secrets.BACKUP_READ_TOKEN }}
+          persist-credentials: false
+          path: app
+
+      - name: Wiki holen
+        uses: actions/checkout@v4
+        with:
+          repository: ${{ github.repository }}.wiki
+          token: ${{ github.token }}
+          path: wiki
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+
+      - name: Seiten erzeugen
+        run: node --no-warnings app/scripts/build-wiki.mjs wiki
+
+      - name: Hochladen
+        working-directory: wiki
+        run: |
+          set -euo pipefail
+          git add -A
+          if git diff --cached --quiet; then echo "Das Wiki ist schon aktuell."; exit 0; fi
+          version=$(node -p "require('../app/package.json').version")
+          git -c user.name="NEXUS HUB" -c user.email="github-actions[bot]@users.noreply.github.com" commit -m "Wiki aus der App-Hilfe, Stand $version"
+          git push
