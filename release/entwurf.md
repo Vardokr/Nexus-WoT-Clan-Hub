@@ -12,3 +12,4 @@ Behoben
 - Bei Umfragen zählten nur Stimmen aus dem Clan, der sie erstellt hat. Mit dem neuen Schalter zählen die Stimmen aus dem ganzen Verbund.
 
 Downloads: Windows = Setup.exe, Linux = AppImage.
+

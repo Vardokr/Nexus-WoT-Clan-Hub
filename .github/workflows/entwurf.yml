@@ -114,8 +114,10 @@ jobs:
           check() {
             local name="$1"; shift
             if "$@" > ../test.log 2>&1; then echo "In Ordnung: $name"; return; fi
-            grep -E '^\s*(●|✖|not ok|Tests:)' ../test.log | cut -c1-200 | sort -u | head -n 40 || true
-            echo "::error::Fehlgeschlagen: $name"; exit 1
+            local names
+            names=$(grep -E '^\s*(●|✖|not ok|FAIL|Tests:)' ../test.log | cut -c1-200 | sort -u | head -n 40)
+            names="${names//'%'/'%25'}"
+            echo "::error title=Fehlgeschlagen: $name::${names//$'\n'/'%0A'}"; exit 1
           }
           node scripts/copy-tesseract-assets.cjs > /dev/null
           check "Code-Prüfung" npm run lint
