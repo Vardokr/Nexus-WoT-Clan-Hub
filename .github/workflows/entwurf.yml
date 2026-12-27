@@ -82,10 +82,12 @@ jobs:
         shell: bash
         working-directory: app
     steps:
-      # Die Tests rechnen mit deutscher Zeit.
-      - name: Zeitzone einstellen
+      # Die Tests rechnen mit deutscher Zeit; Zeilenenden bleiben, wie sie im Projekt gespeichert sind.
+      - name: Rechner einstellen
         working-directory: .
-        run: tzutil //s "W. Europe Standard Time"
+        run: |
+          tzutil //s "W. Europe Standard Time"
+          git config --global core.autocrlf false
 
       - name: App-Code aus Nexus-Backup holen
         uses: actions/checkout@v4
