@@ -23,21 +23,23 @@
 
 ---
 
-NEXUS WOT CLAN HUB ist eine Anwendung für Windows und Linux zur Verwaltung und Organisation von World-of-Tanks-Clans. Mitgliederverwaltung, Recruiting und Einsatzplanung kommen in einer gemeinsamen Oberfläche zusammen. Alle Daten liegen auf dem zentralen NEXUS-Server: keine eigene Datenbank, keine eigenen Schlüssel, Anmeldung nur mit Wargaming.
+NEXUS WOT CLAN HUB ist eine Anwendung für Windows und Linux, auf Deutsch und Englisch, zur Verwaltung und Organisation von World-of-Tanks-Clans. Mitgliederverwaltung, Recruiting und Einsatzplanung kommen in einer gemeinsamen Oberfläche zusammen. Alle Daten liegen auf dem zentralen NEXUS-Server: keine eigene Datenbank, keine eigenen Schlüssel, Anmeldung nur mit Wargaming.
 
 ## Funktionen
 
 - **Dashboard:** Die wichtigsten Clan-Informationen auf einen Blick.
-- **Mitglieder & Personalakten:** Spielerwerte, Clan-Ränge, Notizen, Abwesenheiten und Discord-Kontaktdaten. Der Abgleich mit Wargaming läuft automatisch.
+- **Mitglieder & Personalakten:** Spielerwerte, Clan-Ränge, Notizen, Abwesenheiten und Discord-Kontaktdaten. Die Spielerkarte zeigt den Wertungsverlauf der letzten 12 Monate. Der Abgleich mit Wargaming läuft automatisch.
 - **Ankündigungen & Offiziers-Aufgaben:** Mitteilungen an den ganzen Clan, nur an Offiziere oder an ausgewählte Mitglieder, und Aufgaben für die Führung, mit Desktop-Benachrichtigung.
+- **Umfragen:** Abstimmen per Knopf in Discord oder in NEXUS, auf Wunsch geheim. Ab Version 3.4.2 auch für alle Clans eines Verbunds zusammen.
 - **Neue Mitglieder, Dienstgrade & Inaktivität:** Probezeit und Ausbildung begleiten, Beförderungen planen, Inaktive mit Verwarnungsstufen erkennen.
 - **Clan-Wächter:** Austritte und Beitritte beobachteter Clans, bewertet nach euren Anforderungsprofilen. Mehrfachauswahl, Blacklist mit Grund, CSV mit allen Werten.
-- **Scouting:** Spieler nachschlagen und gegen eure Profile prüfen, clanlose Spieler nach Namensanfängen finden.
+- **Scouting:** Spieler nachschlagen und gegen eure Profile prüfen, clanlose Spieler nach Namensanfängen finden. „Deutsche Clans“ zeigt deutsche Clans mit freiem Platz und ihre Mitglieder.
 - **Recruiting:** Bewerbungen als Liste oder Board, Spielersuche beim Anlegen, Sortieren und Hinweis auf lange liegende Bewerbungen.
-- **Operationen:** Kalender, Tank Intel, Meet, Manöver, Turniere, Teams und Bollwerk (Pflicht-Tracker mit Verlauf, Industrieressourcen).
+- **Spiel-Mod für World of Tanks:** Offiziere merken sich Spieler per Rechtsklick fürs Recruiting und schreiben sie mit dem Text des Clans an. NEXUS installiert die Mod und hält sie aktuell (Einstellungen → Spiel-Mod). Im Gefecht zeigt und sendet sie nichts.
+- **Operationen:** Kalender, Tank Intel, Meet, Manöver, Turniere, Teams und Bollwerk (Pflicht-Tracker mit Verlauf, Angebote zum Mitfahren bei voller Gruppe, Industrieressourcen).
 - **Statistiken, Vorlagen & Erfolge:** Auswertungen, Nachrichtenvorlagen mit Platzhaltern und Erfolge für aktive Mitglieder.
 - **Änderungsverlauf:** Wer hat wann was geändert, auch bei gelöschten Einträgen.
-- **Discord-Bot:** Der NEXUS-Bot legt eigene Kanäle an und sendet alle Meldungen dorthin; ohne Bot gehen Webhooks.
+- **Discord-Bot:** Der NEXUS-Bot legt eigene Kanäle an und sendet alle Meldungen dorthin, auf Deutsch oder Englisch. Er vergibt Rollen, nimmt Zusagen per Knopf an und kennt Befehle wie /termine und /urlaub. Ohne Bot gehen Webhooks.
 - **Clan-Verbund:** Ein Hauptclan führt bis zu vier Zweitclans mit einem Konto.
 - **Live-Daten:** Änderungen anderer Mitglieder erscheinen sofort, ohne Neuladen.
 
@@ -55,7 +57,7 @@ Alle Clans laufen auf dem zentralen NEXUS-Server. Jeder Clan ist über seinen Wa
 
 Der Einrichtungsassistent fragt, was du bist:
 
-1. **Ich leite den Clan** (Kommandant oder Stellvertreter): Mit Wargaming anmelden. Der Clan wird einmalig aktiviert, danach zeigt dir die App den **Clan-Code** im Format `XXXX-XXXX-XXXX`. Gib ihn an deine Mitglieder weiter.
+1. **Ich leite den Clan** (Kommandant oder Ausführender Offizier): Mit Wargaming anmelden. Der Clan wird einmalig aktiviert, danach zeigt dir die App den **Clan-Code** im Format `XXXX-XXXX-XXXX`. Gib ihn an deine Mitglieder weiter.
 2. **Ich bin Mitglied:** Clan-Code eintragen und mit Wargaming anmelden.
 3. **Ich war schon dabei:** Neuer PC oder Neuinstallation: einfach mit Wargaming anmelden, ein Code ist nicht nötig.
 
@@ -66,7 +68,7 @@ Die Clan-Leitung kann unter **Einstellungen → Datenbank** jederzeit einen neue
 Bis Version 2.4 brauchte jeder Clan eine eigene Firebase-Datenbank. Ab Version 2.5 laufen alle Clans auf dem zentralen NEXUS-Server.
 
 - Die installierte App bekommt die neue Version als **normales Update** und startet danach einmal im neuen Einrichtungsassistenten.
-- **Zuerst die Clan-Leitung:** Kommandant oder Stellvertreter wählt „Ich leite den Clan“ und gibt den Clan-Code weiter. Mitglieder können erst beitreten, wenn ihr Clan aktiviert ist.
+- **Zuerst die Clan-Leitung:** Der Kommandant oder Ausführende Offizier wählt „Ich leite den Clan“ und gibt den Clan-Code weiter. Mitglieder können erst beitreten, wenn ihr Clan aktiviert ist.
 - Die bisherigen Clan-Daten wurden auf den Server übernommen, sofern der Clan das vorab mit dem Betreiber abgesprochen hat.
 
 ## Daten & Sicherheit
@@ -101,7 +103,7 @@ Mit **Strg + Umschalt + L** öffnest du das Diagnoseprotokoll. Bei einem Fehlerb
 
 Wenn dir NEXUS WOT CLAN HUB hilft, kannst du die Weiterentwicklung freiwillig unterstützen:
 
-[Buy me a coffee](https://buymeacoffee.com/vardokr)
+[Mit PayPal unterstützen](https://paypal.me/SHalbgewachs602)
 
 ## Hinweis
 
