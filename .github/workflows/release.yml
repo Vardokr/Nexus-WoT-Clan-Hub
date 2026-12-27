@@ -1,4 +1,5 @@
-# Läuft, sobald ein Release veröffentlicht wird:
+# Läuft, sobald jemand ein Release von Hand veröffentlicht, und wird von veroeffentlichen.yml aufgerufen
+# (dann ist die Linux-Version schon dabei, Schritt 1 entfällt):
 #  1. Linux-Version bauen: holt den App-Code aus dem privaten Repository Vardokr/Nexus-Backup (nur lesen),
 #     baut das AppImage und hängt AppImage + latest-linux.yml an dieses Release (für Download und Auto-Update).
 #  2. Discord: kündigt das Release an, mit Windows- und (falls gebaut) Linux-Link. Auch wenn der Linux-Bau scheitert.
@@ -25,12 +26,22 @@ on:
         description: 'Danach auf Discord ankündigen'
         type: boolean
         default: false
+  workflow_call:
+    inputs:
+      tag:
+        type: string
+        required: true
+      fertig:
+        description: 'Release ist veröffentlicht und enthält die Linux-Version: nur ankündigen und aufräumen'
+        type: boolean
+        default: false
 
 permissions:
   contents: write
 
 jobs:
   linux:
+    if: ${{ !inputs.fertig }}
     runs-on: ubuntu-latest
     outputs:
       tag: ${{ steps.tag.outputs.tag }}
@@ -107,14 +118,14 @@ jobs:
 
   announce:
     needs: linux
-    if: ${{ always() && (github.event_name == 'release' || inputs.announce) }}
+    if: ${{ always() && (github.event_name == 'release' || inputs.announce || inputs.fertig) }}
     runs-on: ubuntu-latest
     steps:
       - name: Release auf Discord ankündigen
         env:
           GH_TOKEN: ${{ github.token }}
           DISCORD_WEBHOOK: ${{ secrets.DISCORD_RELEASE_WEBHOOK }}
-          TAG: ${{ needs.linux.outputs.tag || github.event.release.tag_name }}
+          TAG: ${{ needs.linux.outputs.tag || github.event.release.tag_name || inputs.tag }}
         run: |
           if [ -z "$DISCORD_WEBHOOK" ]; then
             echo "Missing repository secret: DISCORD_RELEASE_WEBHOOK" >&2
@@ -174,13 +185,13 @@ jobs:
 
   cleanup:
     needs: linux
-    if: ${{ github.event_name == 'release' }}
+    if: ${{ !cancelled() && (inputs.fertig || (github.event_name == 'release' && needs.linux.result == 'success')) }}
     runs-on: ubuntu-latest
     steps:
       - name: Alte Releases löschen
         env:
           GH_TOKEN: ${{ github.token }}
-          TAG: ${{ needs.linux.outputs.tag }}
+          TAG: ${{ needs.linux.outputs.tag || inputs.tag }}
           KEEP: 3
         run: |
           set -euo pipefail

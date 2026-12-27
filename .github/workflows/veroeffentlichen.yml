@@ -1,0 +1,65 @@
+# Veröffentlicht einen fertigen Entwurf. Ab dann bekommen alle Clans die Version als Update angeboten.
+# Danach: Ankündigung in Discord, alte Releases löschen (release.yml) und das Wiki erneuern (wiki.yml).
+#
+# Startet, wenn in release/veroeffentlichen.txt eine neue Versionsnummer steht (z. B. 3.4.3),
+# oder von Hand (Actions → „Version veröffentlichen“ → Run workflow).
+# Auf dem Zweig „probe“ wird nur geprüft und nichts veröffentlicht.
+name: Version veröffentlichen
+
+on:
+  push:
+    branches: [main, probe]
+    paths: ['release/veroeffentlichen.txt']
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: veroeffentlichen
+
+jobs:
+  freigeben:
+    runs-on: ubuntu-latest
+    outputs:
+      tag: ${{ steps.info.outputs.tag }}
+    env:
+      GH_TOKEN: ${{ github.token }}
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Entwurf suchen
+        id: info
+        run: |
+          set -euo pipefail
+          version=$(tr -d '[:space:]' < release/veroeffentlichen.txt)
+          [[ "$version" =~ ^[0-9]+\.[0-9]+\.[0-9]+$ ]] || { echo "::error::In release/veroeffentlichen.txt muss eine Versionsnummer wie 3.4.3 stehen."; exit 1; }
+          tag="v$version"
+          state=$(gh release list --repo "$GITHUB_REPOSITORY" --limit 100 --json tagName,isDraft --jq "[.[] | select(.tagName == \"$tag\") | .isDraft] | join(\" \")")
+          if [ "$GITHUB_REF_NAME" = main ] && [ "$state" != true ]; then
+            echo "::error::Für $tag gibt es keinen einzelnen Entwurf (gefunden: ${state:-nichts}). Schon veröffentlicht oder noch nicht gebaut?"; exit 1
+          fi
+          { echo "version=$version"; echo "tag=$tag"; } >> "$GITHUB_OUTPUT"
+
+      - name: Dateien prüfen
+        run: .github/scripts/check-release.sh "${{ steps.info.outputs.tag }}" "${{ steps.info.outputs.version }}"
+
+      - name: Veröffentlichen
+        if: ${{ github.ref_name == 'main' }}
+        run: gh release edit "${{ steps.info.outputs.tag }}" --draft=false --latest --repo "$GITHUB_REPOSITORY"
+
+  # Ein von GitHub selbst veröffentlichtes Release startet keine anderen Abläufe, deshalb hier der direkte Aufruf.
+  danach:
+    needs: freigeben
+    if: ${{ github.ref_name == 'main' }}
+    uses: ./.github/workflows/release.yml
+    with:
+      tag: ${{ needs.freigeben.outputs.tag }}
+      fertig: true
+    secrets: inherit
+
+  wiki:
+    needs: freigeben
+    if: ${{ github.ref_name == 'main' }}
+    uses: ./.github/workflows/wiki.yml
+    secrets: inherit
