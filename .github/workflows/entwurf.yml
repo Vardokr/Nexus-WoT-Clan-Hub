@@ -1,0 +1,200 @@
+# Baut eine neue Version als Entwurf: Windows-Installer und Linux-AppImage aus Vardokr/Nexus-Backup (Zweig main),
+# dazu der Update-Text aus release/entwurf.md. Ein Entwurf ist nicht öffentlich und wird niemandem als Update angeboten.
+# Danach den Installer aus dem Entwurf ausprobieren und mit „Version veröffentlichen“ freigeben.
+#
+# Startet, wenn sich release/entwurf.md ändert, oder von Hand (Actions → „Entwurf bauen“ → Run workflow).
+# Aufbau von release/entwurf.md: erste Zeile „version: 3.4.3“, zweite Zeile leer, danach der Update-Text.
+# Auf dem Zweig „probe“ läuft alles genauso, der Entwurf wird am Ende aber wieder gelöscht.
+#
+# Protokolle sind öffentlich, der App-Code nicht: Bei Testfehlern erscheinen nur die Namen der Tests.
+name: Entwurf bauen
+
+on:
+  push:
+    branches: [main, probe]
+    paths: ['release/entwurf.md']
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: entwurf
+
+env:
+  GH_TOKEN: ${{ github.token }}
+
+jobs:
+  vorbereiten:
+    runs-on: ubuntu-latest
+    outputs:
+      version: ${{ steps.info.outputs.version }}
+      tag: ${{ steps.info.outputs.tag }}
+      commit: ${{ steps.info.outputs.commit }}
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: App-Code aus Nexus-Backup holen
+        uses: actions/checkout@v4
+        with:
+          repository: Vardokr/Nexus-Backup
+          ref: main
+          token: ${{ secrets.BACKUP_READ_TOKEN }}
+          persist-credentials: false
+          path: app
+
+      - name: Version und Text prüfen
+        id: info
+        run: |
+          set -euo pipefail
+          fail() { echo "::error::$1"; exit 1; }
+          tr -d '\r' < release/entwurf.md > entwurf.tmp
+          version=$(sed -n '1s/^version: *//p' entwurf.tmp)
+          [[ "$version" =~ ^[0-9]+\.[0-9]+\.[0-9]+$ ]] || fail "Die erste Zeile von release/entwurf.md muss „version: 3.4.3“ lauten."
+          tail -n +3 entwurf.tmp > text.md
+          grep -q '[^[:space:]]' text.md || fail "In release/entwurf.md fehlt der Update-Text."
+          app=$(node -p "require('./app/package.json').version")
+          [ "$app" = "$version" ] || fail "Nexus-Backup hat Version $app, der Entwurf ist für $version. Erst den passenden Stand hochladen."
+          tag="v$version"
+          [ "$GITHUB_REF_NAME" = main ] || tag="probe-$GITHUB_RUN_ID"
+          { echo "version=$version"; echo "tag=$tag"; echo "commit=$(git -C app rev-parse HEAD)"; } >> "$GITHUB_OUTPUT"
+
+      - name: Entwurf anlegen
+        env:
+          VERSION: ${{ steps.info.outputs.version }}
+          TAG: ${{ steps.info.outputs.tag }}
+        run: |
+          set -euo pipefail
+          # Alle Releases lesen, auch Entwürfe. Veröffentlichtes wird nie verändert.
+          state=$(gh release list --repo "$GITHUB_REPOSITORY" --limit 100 --json tagName,isDraft --jq "[.[] | select(.tagName == \"$TAG\") | .isDraft] | join(\" \")")
+          case "$state" in
+            '') gh release create "$TAG" --repo "$GITHUB_REPOSITORY" --draft --target main --title "NEXUS HUB $VERSION" --notes-file text.md ;;
+            true) gh release edit "$TAG" --repo "$GITHUB_REPOSITORY" --draft --title "NEXUS HUB $VERSION" --notes-file text.md ;;
+            false) echo "::error::$TAG ist schon veröffentlicht. Bitte eine neue Versionsnummer verwenden."; exit 1 ;;
+            *) echo "::error::Es gibt mehrere Releases für $TAG. Bitte auf GitHub nur einen Entwurf behalten."; exit 1 ;;
+          esac
+
+  windows:
+    needs: vorbereiten
+    runs-on: windows-latest
+    defaults:
+      run:
+        shell: bash
+        working-directory: app
+    steps:
+      # Die Tests rechnen mit deutscher Zeit.
+      - name: Zeitzone einstellen
+        working-directory: .
+        run: tzutil //s "W. Europe Standard Time"
+
+      - name: App-Code aus Nexus-Backup holen
+        uses: actions/checkout@v4
+        with:
+          repository: Vardokr/Nexus-Backup
+          ref: ${{ needs.vorbereiten.outputs.commit }}
+          token: ${{ secrets.BACKUP_READ_TOKEN }}
+          persist-credentials: false
+          path: app
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+          cache: npm
+          cache-dependency-path: app/package-lock.json
+
+      - name: Abhängigkeiten installieren
+        run: |
+          npm ci --no-audit --no-fund
+          node node_modules/electron/install.js
+          test -f node_modules/electron/dist/electron.exe || { echo "::error::Electron für Windows fehlt nach der Installation."; exit 1; }
+
+      - name: Tests
+        run: |
+          set -uo pipefail
+          check() {
+            local name="$1"; shift
+            if "$@" > ../test.log 2>&1; then echo "In Ordnung: $name"; return; fi
+            grep -E '^\s*(●|✖|not ok|Tests:)' ../test.log | cut -c1-200 | sort -u | head -n 40 || true
+            echo "::error::Fehlgeschlagen: $name"; exit 1
+          }
+          node scripts/copy-tesseract-assets.cjs > /dev/null
+          check "Code-Prüfung" npm run lint
+          check "Übersetzungen" npm run i18n-check
+          check "Desktop-Tests" npm run test:electron
+          check "App-Tests" npx jest
+
+      - name: Installer bauen
+        run: npm run electron:build:installer
+
+      - name: An den Entwurf anhängen
+        env:
+          TAG: ${{ needs.vorbereiten.outputs.tag }}
+          VERSION: ${{ needs.vorbereiten.outputs.version }}
+        run: |
+          set -euo pipefail
+          # Auf GitHub heißen die Dateien wie in latest.yml, ohne Leerzeichen.
+          name="NEXUS-WOT-CLAN-HUB-$VERSION-Setup.exe"
+          built="dist/NEXUS WOT CLAN HUB-$VERSION-Setup.exe"
+          mkdir -p ../out
+          cp "$built" "../out/$name"
+          cp "$built.blockmap" "../out/$name.blockmap"
+          cp dist/latest.yml ../out/
+          cd ../out
+          gh release upload "$TAG" "$name" "$name.blockmap" latest.yml --clobber --repo "$GITHUB_REPOSITORY"
+
+  linux:
+    needs: vorbereiten
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: app
+    steps:
+      - name: App-Code aus Nexus-Backup holen
+        uses: actions/checkout@v4
+        with:
+          repository: Vardokr/Nexus-Backup
+          ref: ${{ needs.vorbereiten.outputs.commit }}
+          token: ${{ secrets.BACKUP_READ_TOKEN }}
+          persist-credentials: false
+          path: app
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+          cache: npm
+          cache-dependency-path: app/package-lock.json
+
+      - name: Abhängigkeiten installieren
+        run: |
+          npm ci --no-audit --no-fund
+          node node_modules/electron/install.js
+          test -x node_modules/electron/dist/electron || { echo "::error::Electron für Linux fehlt nach der Installation."; exit 1; }
+
+      - name: AppImage bauen
+        run: npm run electron:build:linux
+
+      - name: An den Entwurf anhängen
+        env:
+          TAG: ${{ needs.vorbereiten.outputs.tag }}
+        run: gh release upload "$TAG" dist/*.AppImage dist/latest-linux.yml --clobber --repo "$GITHUB_REPOSITORY"
+
+  pruefen:
+    needs: [vorbereiten, windows, linux]
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Entwurf prüfen
+        env:
+          TAG: ${{ needs.vorbereiten.outputs.tag }}
+          VERSION: ${{ needs.vorbereiten.outputs.version }}
+        run: .github/scripts/check-release.sh "$TAG" "$VERSION"
+
+  probe-aufraeumen:
+    needs: [vorbereiten, windows, linux, pruefen]
+    if: ${{ always() && github.ref_name != 'main' && startsWith(needs.vorbereiten.outputs.tag, 'probe-') }}
+    runs-on: ubuntu-latest
+    steps:
+      - name: Probe-Entwurf löschen
+        env:
+          TAG: ${{ needs.vorbereiten.outputs.tag }}
+        run: gh release delete "$TAG" --yes --repo "$GITHUB_REPOSITORY"

@@ -1,4 +1,4 @@
-# Erzeugt das Wiki neu, sobald ein Release veröffentlicht wird. Die Texte kommen aus der App-Hilfe im privaten
+# Erzeugt das Wiki neu, sobald ein Release veröffentlicht wird (von Hand oder über veroeffentlichen.yml). Die Texte kommen aus der App-Hilfe im privaten
 # Repository Vardokr/Nexus-Backup (nur lesen, Secret BACKUP_READ_TOKEN wie in release.yml).
 # Direkt im Wiki geänderte Seiten werden dabei überschrieben.
 # Von Hand: Actions → „Wiki aktualisieren“ → Run workflow. Läuft auch, wenn sich diese Datei ändert.
@@ -8,6 +8,7 @@ on:
   release:
     types: [published]
   workflow_dispatch:
+  workflow_call:
   push:
     branches: [main]
     paths: ['.github/workflows/wiki.yml']
