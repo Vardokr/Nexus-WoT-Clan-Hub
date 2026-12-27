@@ -2,6 +2,8 @@
 #  1. Linux-Version bauen: holt den App-Code aus dem privaten Repository Vardokr/Nexus-Backup (nur lesen),
 #     baut das AppImage und hängt AppImage + latest-linux.yml an dieses Release (für Download und Auto-Update).
 #  2. Discord: kündigt das Release an, mit Windows- und (falls gebaut) Linux-Link. Auch wenn der Linux-Bau scheitert.
+#  3. Aufräumen: behält nur die neuesten Releases (Zahl bei KEEP, ganz unten) und löscht ältere samt Dateien.
+#     Nur nach geglücktem Linux-Bau. Entwürfe und Tags bleiben. Gelöschte Releases sind nicht wiederherstellbar.
 #
 # Benötigte Secrets in diesem Repository:
 #  - BACKUP_READ_TOKEN: Fine-grained Token, nur für Nexus-Backup, Berechtigung „Contents: Read-only“
@@ -169,3 +171,34 @@ jobs:
                   raise RuntimeError(f"Discord webhook returned HTTP {response.status}")
               print("Release announcement sent to Discord.")
           PY
+
+  cleanup:
+    needs: linux
+    if: ${{ github.event_name == 'release' }}
+    runs-on: ubuntu-latest
+    steps:
+      - name: Alte Releases löschen
+        env:
+          GH_TOKEN: ${{ github.token }}
+          TAG: ${{ needs.linux.outputs.tag }}
+          KEEP: 3
+        run: |
+          set -euo pipefail
+          [[ "$KEEP" =~ ^[1-9][0-9]*$ ]] || { echo "::error::KEEP muss eine Zahl ab 1 sein."; exit 1; }
+          releases=$(gh release list --repo "$GITHUB_REPOSITORY" --limit 100 --exclude-drafts --json tagName,publishedAt,isLatest)
+          # Neueste zuerst. Das gerade veröffentlichte und das von GitHub als „Latest“ geführte Release bleiben immer.
+          old=$(RELEASES="$releases" python3 - <<'PY'
+          import json
+          import os
+
+          releases = sorted(json.loads(os.environ["RELEASES"]), key=lambda item: item["publishedAt"], reverse=True)
+          for release in releases[int(os.environ["KEEP"]):]:
+              if not release["isLatest"] and release["tagName"] != os.environ["TAG"]:
+                  print(release["tagName"])
+          PY
+          )
+          [ -n "$old" ] || { echo "Nichts zu löschen, es gibt höchstens $KEEP Releases."; exit 0; }
+          while IFS= read -r tag; do
+            echo "Lösche Release $tag (der Tag bleibt)."
+            gh release delete "$tag" --yes --repo "$GITHUB_REPOSITORY"
+          done <<< "$old"
