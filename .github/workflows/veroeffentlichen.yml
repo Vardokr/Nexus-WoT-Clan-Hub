@@ -1,5 +1,6 @@
 # Veröffentlicht einen fertigen Entwurf. Ab dann bekommen alle Clans die Version als Update angeboten.
-# Danach: Ankündigung in Discord, alte Releases löschen (release.yml) und das Wiki erneuern (wiki.yml).
+# Danach: Ankündigung in Discord, alte Releases löschen (release.yml), die Spiel-Mod aus dieser Version freigeben
+# (mod.yml) und das Wiki erneuern (wiki.yml).
 #
 # Startet, wenn in release/veroeffentlichen.txt eine neue Versionsnummer steht (z. B. 3.4.3),
 # oder von Hand (Actions → „Version veröffentlichen“ → Run workflow).
@@ -23,6 +24,7 @@ jobs:
     runs-on: ubuntu-latest
     outputs:
       tag: ${{ steps.info.outputs.tag }}
+      version: ${{ steps.info.outputs.version }}
     env:
       GH_TOKEN: ${{ github.token }}
     steps:
@@ -56,6 +58,14 @@ jobs:
     with:
       tag: ${{ needs.freigeben.outputs.tag }}
       fertig: true
+    secrets: inherit
+
+  mod:
+    needs: freigeben
+    if: ${{ github.ref_name == 'main' }}
+    uses: ./.github/workflows/mod.yml
+    with:
+      version: ${{ needs.freigeben.outputs.version }}
     secrets: inherit
 
   wiki:

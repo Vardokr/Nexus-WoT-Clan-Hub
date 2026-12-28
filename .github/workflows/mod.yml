@@ -2,12 +2,19 @@
 # Ordner und legt ihn hier unter mod/ ab. NEXUS sieht dort stündlich nach und aktualisiert die Mod im Spiel.
 # Bewusst kein Release: Das würde App-Updates, Linux-Bau und Discord-Ankündigung auslösen.
 #
-# Start von Hand: Actions → „Spiel-Mod veröffentlichen“ → Run workflow.
+# Läuft bei jeder neuen App-Version mit (veroeffentlichen.yml). Für eine neue Mod ohne neue App-Version von Hand:
+# Actions → „Spiel-Mod veröffentlichen“ → Run workflow.
 # Benötigtes Secret: BACKUP_READ_TOKEN (wie in release.yml).
 name: 'Spiel-Mod veröffentlichen'
 
 on:
   workflow_dispatch:
+  workflow_call:
+    inputs:
+      version:
+        description: 'App-Version, zu der die Mod gehört'
+        type: string
+        required: true
 
 permissions:
   contents: write
@@ -36,7 +43,14 @@ jobs:
           node-version: 24
 
       - name: Prüfen
+        env:
+          APP_VERSION: ${{ inputs.version }}
         run: |
+          # Zusammen mit einer App-Version nur die Mod aus genau dieser Version freigeben.
+          app=$(node -p "require('./app/package.json').version")
+          if [ -n "$APP_VERSION" ] && [ "$app" != "$APP_VERSION" ]; then
+            echo "::error::Nexus-Backup ist schon bei $app, veröffentlicht wurde $APP_VERSION. Die Mod bitte von Hand freigeben."; exit 1
+          fi
           version=$(node app/scripts/check-mod.cjs app/electron/mod hub/mod)
           echo "VERSION=$version" >> "$GITHUB_ENV"
 
