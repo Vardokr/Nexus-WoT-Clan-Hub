@@ -12,6 +12,7 @@
 <p align="center">
   <a href="https://github.com/Vardokr/Nexus-WoT-Clan-Hub/releases/latest"><b>Download</b></a> ·
   <a href="#ersteinrichtung">Ersteinrichtung</a> ·
+  <a href="https://vardokr.github.io/Nexus-WoT-Clan-Hub/en/">English</a> ·
   <a href="#umstieg-von-version-24-oder-älter">Umstieg von 2.4</a> ·
   <a href="https://github.com/Vardokr/Nexus-WoT-Clan-Hub/issues">Fehler melden</a>
 </p>
