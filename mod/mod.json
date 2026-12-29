@@ -1,9 +1,9 @@
 {
   "format": 1,
   "mod": {
-    "version": "0.8.0",
-    "file": "hub.nexus.recruiting_0.8.0.wotmod",
-    "sha256": "c3659db000b43dad65f414ae62b262f9ee690566bbc8e10368be734e52a176db"
+    "version": "0.8.1",
+    "file": "hub.nexus.recruiting_0.8.1.wotmod",
+    "sha256": "3a43a76be2b43e23852e39a21657135dbe48841beb6b1faaeab245169042d1cb"
   },
   "needs": [
     {
