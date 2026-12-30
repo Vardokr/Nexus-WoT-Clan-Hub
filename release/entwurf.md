@@ -7,6 +7,8 @@ Neu in 3.5
 - Ehemalige: Unter Mitglieder zeigt ein neuer Reiter alle, die den Clan verlassen haben. Spieler, die nur Ärger gemacht haben, lassen sich mit Grund und Notiz als negativ markieren, auch viele auf einmal. Kommt so jemand zurück, steht bei ihm eine rote Markierung.
 - Wächter im Verbund: Offiziere jedes Verbund-Clans können Austritte und Beitritte für ihren eigenen Clan entfernen und wieder zurückholen.
 - /angeboten im Verbund: Offiziere tragen in Discord auch Spieler der anderen Verbund-Clans ein.
+- Panels für Discord: Unter Tools → Discord → Panels erstellt ihr Nachrichten des Bots mit Knöpfen, zum Beispiel Bewerben, Clan-Regeln, Mein Stand, Termine und Urlaub. Die Antwort sieht nur, wer drückt. Eigene Befehle und Links gehen auch als Knopf.
+- Autostart: Auf Wunsch öffnet sich NEXUS, sobald du dich am PC anmeldest, auch minimiert in der Taskleiste. Einschalten unter Einstellungen → Profil → Start.
 
 Behoben
 
