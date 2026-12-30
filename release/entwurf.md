@@ -1,10 +1,17 @@
-version: 3.4.3
+version: 3.5.0
 
-Neu in 3.4.3
+Neu in 3.5
 
-- Ankündigungen nach Dienstgrad: Bei den Empfängern gibt es jetzt auch „Nach Dienstgrad“. Du hakst einen oder mehrere eurer NEXUS-Dienstgrade an und siehst vor dem Veröffentlichen, an wen die Ankündigung geht. „Nur Offiziere“ richtet sich weiter nach dem Rang im Spiel.
-- Spiel-Mod, Zeichen in der Teamliste: Nach dem Gefecht siehst du hinter den Namen, wer ohne Clan ist und eure Anforderungen erfüllt (grüner Stern), wen ihr schon gemerkt (blaues Lesezeichen) oder angeschrieben habt (blaue Sprechblase) und wer auf der Blacklist steht (roter Kreis). Die Zeichen lassen sich in den Mod-Einstellungen abschalten.
-- Spiel-Mod, Meldung in der Garage: Nach dem Spielstart steht dort einmal, wie viele Wiedervorlagen fällig und wie viele Bewerbungen über Discord noch offen sind.
-- Spiel-Mod, Mod-Liste: NEXUS Hub steht mit Logo in der Mod-Liste der Garage. Ein Klick darauf öffnet die Mod-Einstellungen.
+- NEXUS Live: Ein neues Modul zeigt deine eigenen Werte aus World of Tanks, auf Wunsch in einem eigenen Fenster auf dem zweiten Bildschirm. Im Gefecht siehst du Schaden, Unterstützung, Geblockt und die Restzeit, danach WN8, Kredite, Erfahrung und Kanonenmarkierung. Einschalten kannst du es unter Übersicht → NEXUS Live, dort bietet NEXUS auch die nötige Spiel-Mod an. Die Werte bleiben auf deinem PC.
+- NEXUS Live, Aufträge und Team: Tagesaufträge und persönliche Missionen stehen mit Fortschritt da. Feldkommandanten sehen nach Bollwerk, Clankriegen und Turnieren die Werte ihrer Mitfahrer.
+- Ehemalige: Unter Mitglieder zeigt ein neuer Reiter alle, die den Clan verlassen haben. Spieler, die nur Ärger gemacht haben, lassen sich mit Grund und Notiz als negativ markieren, auch viele auf einmal. Kommt so jemand zurück, steht bei ihm eine rote Markierung.
+- Wächter im Verbund: Offiziere jedes Verbund-Clans können Austritte und Beitritte für ihren eigenen Clan entfernen und wieder zurückholen.
+- /angeboten im Verbund: Offiziere tragen in Discord auch Spieler der anderen Verbund-Clans ein.
+
+Behoben
+
+- Tritt in einem Modul ein Fehler auf, laufen das Menü und alle anderen Module weiter.
+- Mitgliederliste und Wächter schneiden in schmalen Fenstern nichts mehr ab, und beim Ankreuzen springt die Liste im Wächter nicht mehr.
+- Texte aus Discord-Vorlagen kommen ohne Sternchen im Spielchat an.
 
 Downloads: Windows = Setup.exe, Linux = AppImage.
