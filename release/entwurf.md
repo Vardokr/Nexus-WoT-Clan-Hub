@@ -2,8 +2,7 @@ version: 3.5.0
 
 Neu in 3.5
 
-- NEXUS Live: Ein neues Modul zeigt deine eigenen Werte aus World of Tanks, auf Wunsch in einem eigenen Fenster auf dem zweiten Bildschirm. Im Gefecht siehst du Schaden, Unterstützung, Geblockt und die Restzeit, danach WN8, Kredite, Erfahrung und Kanonenmarkierung. Einschalten kannst du es unter Übersicht → NEXUS Live, dort bietet NEXUS auch die nötige Spiel-Mod an. Die Werte bleiben auf deinem PC.
-- NEXUS Live, Aufträge und Team: Tagesaufträge und persönliche Missionen stehen mit Fortschritt da. Feldkommandanten sehen nach Bollwerk, Clankriegen und Turnieren die Werte ihrer Mitfahrer.
+- NEXUS Live: Ein neues Modul für Feldkommandanten, auf Wunsch in einem eigenen Fenster auf dem zweiten Bildschirm. Nach Bollwerk, Clankriegen und Turnieren siehst du beide Teams mit ihren Werten und das Gefecht als Film auf der Karte, mit einer Linie für jeden Abschuss. Alle Gefechte bleiben einen Monat gespeichert, dazu gibt es eine Auswertung je Mitfahrer und Karte. Auf Wunsch zeigt eine Live-Karte schon im Gefecht, wo euer Team steht. Einschalten kannst du es unter Übersicht → NEXUS Live, dort bietet NEXUS auch die nötige Spiel-Mod an. Alles bleibt auf deinem PC.
 - Ehemalige: Unter Mitglieder zeigt ein neuer Reiter alle, die den Clan verlassen haben. Spieler, die nur Ärger gemacht haben, lassen sich mit Grund und Notiz als negativ markieren, auch viele auf einmal. Kommt so jemand zurück, steht bei ihm eine rote Markierung.
 - Wächter im Verbund: Offiziere jedes Verbund-Clans können Austritte und Beitritte für ihren eigenen Clan entfernen und wieder zurückholen.
 - /angeboten im Verbund: Offiziere tragen in Discord auch Spieler der anderen Verbund-Clans ein.
