@@ -9,6 +9,7 @@ Neu in 3.5
 - /angeboten im Verbund: Offiziere tragen in Discord auch Spieler der anderen Verbund-Clans ein.
 - Panels für Discord: Unter Tools → Discord → Panels erstellt ihr Nachrichten des Bots mit Knöpfen, zum Beispiel Bewerben, Clan-Regeln, Mein Stand, Termine und Urlaub. Die Antwort sieht nur, wer drückt. Eigene Befehle und Links gehen auch als Knopf.
 - Autostart: Auf Wunsch öffnet sich NEXUS, sobald du dich am PC anmeldest, auch minimiert in der Taskleiste. Einschalten unter Einstellungen → Profil → Start.
+- Einstellungen übersichtlicher: Alle Reiter nutzen die ganze Breite. Inaktivität, Probezeit, Pflichtziel und das Prüfintervall des Wächters stehen zusammen unter Einstellungen → Module → Regeln und Fristen.
 
 Behoben
 
