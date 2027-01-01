@@ -16,5 +16,7 @@ Behoben
 - Tritt in einem Modul ein Fehler auf, laufen das Menü und alle anderen Module weiter.
 - Mitgliederliste und Wächter schneiden in schmalen Fenstern nichts mehr ab, und beim Ankreuzen springt die Liste im Wächter nicht mehr.
 - Texte aus Discord-Vorlagen kommen ohne Sternchen im Spielchat an.
+- Beim Hinzufügen eines Clans in den Einstellungen zählt nur noch das genaue Kürzel, vorher konnte ein anderer Clan in der Liste landen.
+- Spieler suchen und Clanlose finden wechseln von selbst zum nächsten Wargaming-Key, wenn einer am Limit ist.
 
 Downloads: Windows = Setup.exe, Linux = AppImage.
