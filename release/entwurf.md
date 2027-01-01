@@ -8,6 +8,7 @@ Neu in 3.5
 - /angeboten im Verbund: Offiziere tragen in Discord auch Spieler der anderen Verbund-Clans ein.
 - Bollwerk-Rangliste: Unter Bollwerk → Rangliste steht für jeden Monat, wer an wie vielen Tagen dabei war und wie viele Gefechte er gefahren ist. Gezählt wird jede Nacht, die ersten Zahlen gibt es ab dem 31. Dezember 2026. Die Gold-Verteilung kann einen Monat als Grundlage nehmen, und der Monatsbericht nennt die fünf Fleißigsten.
 - Panels für Discord: Unter Tools → Discord → Panels erstellt ihr Nachrichten des Bots mit Knöpfen, zum Beispiel Bewerben, Clan-Regeln, Mein Stand, Termine und Urlaub. Die Antwort sieht nur, wer drückt. Eigene Befehle und Links gehen auch als Knopf.
+- Bewerbung über Discord: Im Reiter Panels legt ihr bis zu vier eigene Fragen fest und wählt Rollen, die der Bot bei jeder neuen Bewerbung erwähnt. Der Knopf Nur zu Besuch gibt Gästen, die sich nicht bewerben wollen, die Gast-Rolle.
 - Autostart: Auf Wunsch öffnet sich NEXUS, sobald du dich am PC anmeldest, auch minimiert in der Taskleiste. Einschalten unter Einstellungen → Profil → Start.
 - Einstellungen übersichtlicher: Alle Reiter nutzen die ganze Breite. Inaktivität, Probezeit, Pflichtziel und das Prüfintervall des Wächters stehen zusammen unter Einstellungen → Module → Regeln und Fristen.
 
@@ -17,6 +18,6 @@ Behoben
 - Mitgliederliste und Wächter schneiden in schmalen Fenstern nichts mehr ab, und beim Ankreuzen springt die Liste im Wächter nicht mehr.
 - Texte aus Discord-Vorlagen kommen ohne Sternchen im Spielchat an.
 - Beim Hinzufügen eines Clans in den Einstellungen zählt nur noch das genaue Kürzel, vorher konnte ein anderer Clan in der Liste landen.
-- Spieler suchen und Clanlose finden wechseln von selbst zum nächsten Wargaming-Key, wenn einer am Limit ist.
+- Spieler suchen, Clanlose finden, der Mitglieder-Abgleich, das Bollwerk und der Wächter wechseln von selbst zum nächsten Wargaming-Key, wenn einer am Limit ist.
 
 Downloads: Windows = Setup.exe, Linux = AppImage.
